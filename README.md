@@ -1,5 +1,5 @@
 Paul Albani
 - Email: albani.paul1@gmail.com
-- GitHub: [paulalbani](https://github.com/paulalbani)
+- GitHub: [palbani](https://github.com/palbani)
 - Location: Boston, MA
 
