@@ -104,8 +104,10 @@
 
         <section id="contact">
             <h2>Contact Me</h2>
-            <form id="contact-form" action="https://formsubmit.co/albani.paul1@gmail.com" method="POST">
-                <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                <!-- Web3Forms access key (safe to be public) -->
+                <input type="hidden" name="access_key" value="74aff5a8-2f38-49e2-a7de-bf9e87bf4eed">
+                <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off">
                 <label>Name <input name="name" type="text" autocomplete="name" required></label>
                 <label>Email <input name="email" type="email" autocomplete="email" required></label>
                 <label>Message <textarea name="message" rows="6" required></textarea></label>

@@ -1,7 +1,7 @@
 // Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Contact form: FormSubmit forwards each message to email
+// Contact form: Web3Forms forwards each message to email
 const form = document.getElementById('contact-form');
 const status = document.getElementById('form-status');
 
@@ -12,14 +12,15 @@ form.addEventListener('submit', async e => {
     status.textContent = 'Sending...';
     try {
         const data = Object.fromEntries(new FormData(form));
-        data._subject = `Website message from ${data.name}`;
-        const res = await fetch('https://formsubmit.co/ajax/albani.paul1@gmail.com', {
+        data.subject = `Website message from ${data.name}`;
+        const res = await fetch(form.action, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(data)
+            body: JSON.stringify(data),
+            signal: AbortSignal.timeout(15000) // never leave the button hanging
         });
         const result = await res.json();
-        if (!res.ok || String(result.success) !== 'true') throw new Error(result.message);
+        if (!res.ok || !result.success) throw new Error(result.message);
         form.reset();
         status.textContent = 'Thank you for your message. I will get back to you as soon as possible.';
     } catch (err) {
